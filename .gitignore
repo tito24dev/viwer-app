@@ -1,0 +1,27 @@
+# Build output
+bin/
+obj/
+publish/
+
+# Visual Studio and Rider
+.vs/
+.idea/
+*.user
+*.suo
+*.DotSettings.user
+*.sln.docstates
+
+# Test and coverage output
+TestResults/
+*.trx
+coverage*
+
+# Logs and local data
+*.log
+logs/
+
+# OS junk
+Thumbs.db
+desktop.ini
+.DS_Store
+

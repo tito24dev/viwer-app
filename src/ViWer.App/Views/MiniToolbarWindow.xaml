@@ -1,0 +1,101 @@
+<Window x:Class="ViWer.App.Views.MiniToolbarWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ViWer toolbar"
+        Width="490"
+        Height="86"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="{x:Null}"
+        ShowInTaskbar="False"
+        ShowActivated="False"
+        ResizeMode="NoResize"
+        Topmost="True"
+        Opacity="0"
+        SizeToContent="Manual"
+        FontFamily="Segoe UI Variable Text, Segoe UI">
+
+    <StackPanel Background="{x:Null}">
+        <Border x:Name="Pill"
+                Background="#F01F2124"
+                BorderBrush="#38FFFFFF"
+                BorderThickness="1"
+                CornerRadius="11"
+                Padding="4"
+                Height="46"
+                HorizontalAlignment="Center">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <Border x:Name="DragHandle"
+                        Width="28"
+                        Height="34"
+                        CornerRadius="7"
+                        Background="Transparent"
+                        Cursor="SizeAll"
+                        ToolTip="Drag to move the window"
+                        MouseLeftButtonDown="OnDragStart"
+                        MouseMove="OnDragMove"
+                        MouseLeftButtonUp="OnDragEnd">
+                    <TextBlock Text="&#xE76F;"
+                               FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                               FontSize="12"
+                               Foreground="#A6FFFFFF"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               IsHitTestVisible="False" />
+                </Border>
+
+                <Border Width="1" Height="20" Background="#30FFFFFF" Margin="2,0,4,0" />
+
+                <Button Style="{StaticResource ViwerOverlayIconButton}" Content="&#xE892;" ToolTip="Previous track (system media key)" Click="OnPrevious" />
+                <Button Style="{StaticResource ViwerOverlayIconButton}" Content="&#xE769;" ToolTip="Play / pause (system media key)" Click="OnPlayPause" />
+                <Button Style="{StaticResource ViwerOverlayIconButton}" Content="&#xE893;" ToolTip="Next track (system media key)" Click="OnNext" />
+
+                <Border Width="1" Height="20" Background="#30FFFFFF" Margin="4,0" />
+
+                <Button x:Name="ModeButton"
+                        Style="{StaticResource ViwerOverlayIconButton}"
+                        Content="&#xE8A7;"
+                        ToolTip="Switch to Mirror mode"
+                        Click="OnSwitchMode" />
+
+                <Slider x:Name="OpacitySlider"
+                        Width="82"
+                        Minimum="30"
+                        Maximum="100"
+                        Value="100"
+                        Margin="4,0,6,0"
+                        VerticalAlignment="Center"
+                        ToolTip="Opacity (best effort; some apps ignore it)"
+                        ValueChanged="OnOpacityChanged"
+                        IsMoveToPointEnabled="True" />
+
+                <Button x:Name="AspectButton"
+                        Style="{StaticResource ViwerOverlayIconButton}"
+                        Content="&#xE785;"
+                        ToolTip="Lock the aspect ratio for ViWer's resize frame"
+                        Click="OnAspectToggle" />
+
+                <Button Style="{StaticResource ViwerOverlayIconButton}"
+                        Content="&#xE71A;"
+                        ToolTip="Stop viewing and restore the window"
+                        Click="OnStop" />
+            </StackPanel>
+        </Border>
+
+        <Border x:Name="HintPill"
+                Visibility="Collapsed"
+                Background="#E61F2124"
+                BorderBrush="#38FFFFFF"
+                BorderThickness="1"
+                CornerRadius="8"
+                Padding="10,4"
+                Margin="8,4,8,0"
+                HorizontalAlignment="Center">
+            <TextBlock x:Name="HintText"
+                       Foreground="#E6FFFFFF"
+                       FontSize="11.5"
+                       TextWrapping="Wrap"
+                       MaxWidth="440" />
+        </Border>
+    </StackPanel>
+</Window>

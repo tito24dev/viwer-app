@@ -1,0 +1,69 @@
+<ui:FluentWindow x:Class="ViWer.App.Views.MessageDialog"
+                 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+                 Title="ViWer"
+                 Width="540"
+                 SizeToContent="Height"
+                 MaxHeight="720"
+                 ResizeMode="NoResize"
+                 WindowStartupLocation="CenterOwner"
+                 ShowInTaskbar="False"
+                 ExtendsContentIntoTitleBar="True"
+                 WindowBackdropType="None"
+                 Background="{DynamicResource ViwerWindowBrush}"
+                 FontFamily="Segoe UI Variable Text, Segoe UI">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <ui:TitleBar x:Name="Bar"
+                     Grid.Row="0"
+                     ShowMinimize="False"
+                     ShowMaximize="False"
+                     ShowHelp="False" />
+
+        <ScrollViewer Grid.Row="1"
+                      VerticalScrollBarVisibility="Auto"
+                      MaxHeight="520"
+                      Margin="24,4,24,0">
+            <StackPanel>
+                <TextBlock x:Name="HeadingText"
+                           FontSize="19"
+                           FontWeight="SemiBold"
+                           Foreground="{DynamicResource ViwerTextBrush}"
+                           TextWrapping="Wrap" />
+                <TextBlock x:Name="BodyText"
+                           Margin="0,10,0,0"
+                           FontSize="13"
+                           TextWrapping="Wrap"
+                           Foreground="{DynamicResource ViwerTextSecondaryBrush}" />
+                <TextBox x:Name="InputBox"
+                         Margin="0,16,0,0"
+                         Padding="8,7"
+                         FontSize="13"
+                         Visibility="Collapsed" />
+                <StackPanel x:Name="DetailPanel" Margin="0,14,0,0" />
+            </StackPanel>
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="2"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Margin="24,18,24,20">
+            <Button x:Name="SecondaryButton"
+                    Style="{StaticResource ViwerSubtleButton}"
+                    Margin="0,0,8,0"
+                    Visibility="Collapsed"
+                    Click="OnSecondary" />
+            <Button x:Name="PrimaryButton"
+                    Style="{StaticResource ViwerAccentButton}"
+                    IsDefault="True"
+                    Click="OnPrimary" />
+        </StackPanel>
+    </Grid>
+</ui:FluentWindow>

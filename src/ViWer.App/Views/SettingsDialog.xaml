@@ -1,0 +1,81 @@
+<ui:FluentWindow x:Class="ViWer.App.Views.SettingsDialog"
+                 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+                 Title="ViWer settings"
+                 Width="540"
+                 SizeToContent="Height"
+                 ResizeMode="NoResize"
+                 WindowStartupLocation="CenterOwner"
+                 ShowInTaskbar="False"
+                 ExtendsContentIntoTitleBar="True"
+                 WindowBackdropType="None"
+                 Background="{DynamicResource ViwerWindowBrush}"
+                 FontFamily="Segoe UI Variable Text, Segoe UI">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <ui:TitleBar Grid.Row="0" Title="Settings" ShowMinimize="False" ShowMaximize="False" ShowHelp="False" />
+
+        <StackPanel Grid.Row="1" Margin="24,4,24,0">
+            <TextBlock Text="Startup and tray"
+                       FontSize="13"
+                       FontWeight="SemiBold"
+                       Foreground="{DynamicResource ViwerTextBrush}" />
+            <ui:ToggleSwitch x:Name="StartMinimizedToggle"
+                             Content="Start minimized to the tray"
+                             Margin="0,12,0,0" />
+            <ui:ToggleSwitch x:Name="CloseToTrayToggle"
+                             Content="Close button hides to the tray"
+                             Margin="0,12,0,0" />
+
+            <TextBlock Text="Windows and layouts"
+                       FontSize="13"
+                       FontWeight="SemiBold"
+                       Margin="0,22,0,0"
+                       Foreground="{DynamicResource ViwerTextBrush}" />
+            <ui:ToggleSwitch x:Name="TaskbarToggle"
+                             Content="Show mirror boxes in the taskbar"
+                             Margin="0,12,0,0" />
+            <ui:ToggleSwitch x:Name="AutoApplyToggle"
+                             Content="Apply the saved layout for an app automatically"
+                             Margin="0,12,0,0" />
+
+            <TextBlock Text="Playback"
+                       FontSize="13"
+                       FontWeight="SemiBold"
+                       Margin="0,22,0,0"
+                       Foreground="{DynamicResource ViwerTextBrush}" />
+            <TextBlock Text="Pause key while a mirror box has focus"
+                       FontSize="12"
+                       Margin="0,10,0,0"
+                       Foreground="{DynamicResource ViwerTextSecondaryBrush}" />
+            <ui:TextBox x:Name="PauseKeyBox"
+                        IsReadOnly="True"
+                        Margin="0,6,0,0"
+                        PlaceholderText="Press a key"
+                        AutomationProperties.Name="Pause key" />
+            <TextBlock Text="Click the box, then press the key. It sends play/pause to the app that owns the system media controls, and only works while a ViWer mirror box has focus."
+                       FontSize="11.5"
+                       TextWrapping="Wrap"
+                       Margin="0,6,0,0"
+                       Foreground="{DynamicResource ViwerTextTertiaryBrush}" />
+
+            <TextBlock Text="Startup and tray changes apply the next time ViWer starts."
+                       FontSize="11.5"
+                       TextWrapping="Wrap"
+                       Margin="0,18,0,0"
+                       Foreground="{DynamicResource ViwerTextTertiaryBrush}" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="24,20,24,20">
+            <Button Style="{StaticResource ViwerSubtleButton}" Content="Cancel" IsCancel="True" Margin="0,0,8,0" Click="OnCancel" />
+            <Button Style="{StaticResource ViwerAccentButton}" Content="Save" IsDefault="True" Click="OnSave" />
+        </StackPanel>
+    </Grid>
+</ui:FluentWindow>

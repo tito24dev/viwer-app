@@ -1,0 +1,42 @@
+<Window x:Class="ViWer.App.Views.ResizeFrameWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ViWer resize frame"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="{x:Null}"
+        ShowInTaskbar="False"
+        ShowActivated="False"
+        ResizeMode="NoResize"
+        Topmost="True"
+        FontFamily="Segoe UI">
+    <Grid Background="{x:Null}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="7" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="7" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="7" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="7" />
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Row="0" Grid.Column="0" Background="Transparent" Cursor="SizeNWSE" Tag="TopLeft" MouseLeftButtonDown="OnZoneDown" MouseMove="OnZoneMove" MouseLeftButtonUp="OnZoneUp" />
+        <Border Grid.Row="0" Grid.Column="1" Background="Transparent" Cursor="SizeNS" Tag="Top" MouseLeftButtonDown="OnZoneDown" MouseMove="OnZoneMove" MouseLeftButtonUp="OnZoneUp" />
+        <Border Grid.Row="0" Grid.Column="2" Background="Transparent" Cursor="SizeNESW" Tag="TopRight" MouseLeftButtonDown="OnZoneDown" MouseMove="OnZoneMove" MouseLeftButtonUp="OnZoneUp" />
+
+        <Border Grid.Row="1" Grid.Column="0" Background="Transparent" Cursor="SizeWE" Tag="Left" MouseLeftButtonDown="OnZoneDown" MouseMove="OnZoneMove" MouseLeftButtonUp="OnZoneUp" />
+        <Border Grid.Row="1" Grid.Column="2" Background="Transparent" Cursor="SizeWE" Tag="Right" MouseLeftButtonDown="OnZoneDown" MouseMove="OnZoneMove" MouseLeftButtonUp="OnZoneUp" />
+
+        <Border Grid.Row="2" Grid.Column="0" Background="Transparent" Cursor="SizeNESW" Tag="BottomLeft" MouseLeftButtonDown="OnZoneDown" MouseMove="OnZoneMove" MouseLeftButtonUp="OnZoneUp" />
+        <Border Grid.Row="2" Grid.Column="1" Background="Transparent" Cursor="SizeNS" Tag="Bottom" MouseLeftButtonDown="OnZoneDown" MouseMove="OnZoneMove" MouseLeftButtonUp="OnZoneUp" />
+        <Border Grid.Row="2" Grid.Column="2" Background="Transparent" Cursor="SizeNWSE" Tag="BottomRight" MouseLeftButtonDown="OnZoneDown" MouseMove="OnZoneMove" MouseLeftButtonUp="OnZoneUp" />
+
+        <Border Grid.RowSpan="3" Grid.ColumnSpan="3"
+                BorderBrush="#664CC2FF"
+                BorderThickness="1"
+                IsHitTestVisible="False"
+                CornerRadius="2" />
+    </Grid>
+</Window>
